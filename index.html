@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parchate White Party · Tickets</title>
+<meta name="description" content="Parchate White Party – Sunset Edition. Sunday Dec 20, 4:30–8 PM, Dubai Harbour Yacht Club. Special guest ECHE with Jerónimo Estrada, Cruzback and DJ Clovis.">
+<meta property="og:title" content="Parchate White Party · Sunset Edition">
+<meta property="og:description" content="Sunday Dec 20 · Dubai Harbour · Special guest ECHE">
+<meta property="og:image" content="img/party1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Great+Vibes&family=Lexend:wght@300;400&family=Montserrat:wght@300;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#171512;--line:#2c2823;--ink:#fff;--mute:#bdb6ab;--y1:#FFE600;--y2:#FFB800;--y3:#FF7A00;--sun:linear-gradient(90deg,var(--y1),var(--y2) 50%,var(--y3))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.trk{letter-spacing:.3em;text-transform:uppercase;font-weight:600}
+.serif{font-family:"Bodoni Moda",serif;font-weight:400}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+
+/* hero */
+.hero{position:relative;min-height:min(94vh,860px);display:grid;align-items:end;overflow:hidden}
+.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.8) 0%,rgba(13,13,13,.1) 32%,rgba(13,13,13,.25) 55%,#0d0d0d 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:44px;width:100%;text-align:center}
+.logo{position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:2;width:clamp(140px,20vw,210px);height:auto}
+.pres{font-size:12px;margin:0 0 6px}
+.title{margin:0;line-height:1}
+.title .w{display:block;font-size:clamp(84px,15vw,170px);font-family:"Bodoni Moda",serif;font-weight:400;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.title .p{display:block;font-size:clamp(70px,12vw,140px);font-family:"Great Vibes",cursive;margin:-.12em 0 0 1em;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.sub{font-size:clamp(12px,1.8vw,15px);margin:14px 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.facts span{background:rgba(13,13,13,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}
+.facts b{color:var(--y2);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 32px;border:0;border-radius:999px;background:var(--sun);color:#0d0d0d;font:700 14px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(255,122,0,.35)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--y1);outline-offset:3px}
+.hero .btn{margin-top:24px}
+
+section{padding:64px 0}
+h2{font:400 clamp(36px,5.4vw,56px)/1.05 "Bodoni Moda",serif;margin:0 0 8px}
+h2 em{font:400 1.12em "Great Vibes",cursive}
+.lead{color:var(--mute);margin:0 0 30px;max-width:62ch}
+
+/* steps */
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.steps span{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.steps i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-weight:700;font-size:13px}
+.steps .on{color:#fff}.steps .on i{background:var(--sun);color:#0d0d0d;border:0}
+
+/* tickets */
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tk{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:26px 24px 22px;color:#fff;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+.tk:hover{border-color:#5a4a2a;transform:translateY(-2px)}
+.tk[aria-pressed=true]{background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--sun) border-box;border-color:transparent}
+.tk .who{font-size:12px;color:var(--y2)}
+.tk h3{margin:0;font:400 22px Lexend,sans-serif}
+.tk ul{margin:6px 0 10px;padding:0;list-style:none;color:var(--mute);font-size:15px}
+.tk li{padding:2px 0}
+.tk li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--y3);margin:0 10px 2px 0}
+.tk .price{margin-top:auto;display:flex;align-items:baseline;gap:8px;font:300 44px/1 Lexend,sans-serif}
+.tk .price small{font:600 12px Montserrat;letter-spacing:.3em;color:var(--mute)}
+.tk .pick{margin-top:14px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;border:1px solid #4a443c;font:700 12px Montserrat;letter-spacing:.22em;text-transform:uppercase}
+.tk[aria-pressed=true] .pick{background:var(--sun);color:#0d0d0d;border:0}
+.tag{position:absolute;top:-12px;left:22px;background:var(--sun);color:#0d0d0d;font:700 11px Montserrat;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+
+/* pay */
+.pay{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start;margin-top:34px}
+@media(max-width:880px){.pay{grid-template-columns:minmax(0,1fr)}}
+.pay[hidden]{display:none}
+.order{background:#fff;color:#0d0d0d;border-radius:24px;padding:26px;position:sticky;top:20px}
+@media(max-width:880px){.order{position:static}}
+.order h3{margin:0 0 2px;font:400 28px "Bodoni Moda",serif}
+.order .when{margin:0 0 16px;font-size:14px;color:#5d564d;font-weight:500}
+.order .line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px dashed #ddd6cc;border-bottom:1px dashed #ddd6cc;font-size:15px}
+.order .total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px;font-weight:700}
+.order .total b{font:400 36px Lexend,sans-serif}
+.order .change{background:none;border:0;padding:0;margin-top:10px;min-height:44px;font:600 13px Montserrat;color:#6b645a;text-decoration:underline;cursor:pointer}
+.order .fine{font-size:13px;color:#6b645a;margin:12px 0 0}
+.order .secure{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:#3f3a33;font-weight:600}
+.order .secure svg{width:18px;height:18px}
+.checkout{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:10px;min-height:560px}
+.checkout .wc{min-height:540px}
+.needid{display:grid;place-items:center;text-align:center;min-height:540px;padding:30px;color:var(--mute);border:2px dashed #4a443c;border-radius:18px}
+.needid b{color:#fff;display:block;font:400 22px Lexend;margin-bottom:8px}
+.needid code{background:#0d0d0d;padding:2px 8px;border-radius:6px;color:var(--y2)}
+
+/* lineup */
+.lineup{background:#121110}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.rail figure{margin:0;scroll-snap-align:start}
+.rail img{border-radius:18px;aspect-ratio:941/1672;object-fit:cover;width:100%}
+.rail figcaption{margin-top:10px;font:400 16px Lexend}
+.rail figcaption span{display:block;color:var(--y2);font-size:11px}
+.nav{display:flex;gap:8px;justify-content:flex-end;margin:-50px 0 20px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid #4a443c;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+@media(min-width:1000px){.nav{display:none}}
+
+/* info */
+.info{position:relative;overflow:hidden}
+.info>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.info .wrap{position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.card{background:rgba(13,13,13,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px}
+.card small{color:var(--y2);font-size:11px}
+.card p{margin:6px 0 0;font:400 21px/1.25 Lexend}
+.card span{display:block;color:var(--mute);font:500 14px Montserrat;margin-top:4px}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font:400 19px Lexend;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:32px}
+.faq summary::after{content:"+";color:var(--y2);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);margin:10px 0 0}
+footer{padding:40px 0 110px;text-align:center;color:var(--mute);font-size:14px}
+footer img{width:130px;margin:0 auto 12px;height:auto}
+footer a{color:var(--y2);font-weight:600;text-decoration:none}
+
+/* success */
+.done{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);display:none;place-items:center;padding:18px}
+.done.open{display:grid}
+.done>div{background:#fff;color:#0d0d0d;border-radius:26px;padding:34px 28px;max-width:440px;width:100%;text-align:center}
+.done h3{margin:0;font:400 46px "Bodoni Moda",serif;line-height:1}
+.done h3 em{display:block;font:400 54px "Great Vibes",cursive;margin-top:-6px}
+.done p{color:#4d473f;margin:14px 0 20px}
+.done .close{background:none;border:0;margin-top:10px;font:600 14px Montserrat;color:#6b645a;cursor:pointer;min-height:44px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(13,13,13,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:14px}
+.bar small{display:block;color:var(--mute);font-size:12px}.bar b{font:400 22px Lexend}
+.bar .btn{min-height:46px;padding:0 20px;font-size:12px}
+@media(max-width:880px){.bar.show{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <video class="bgv" src="img/hero_loop.mp4" poster="img/party1.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <img class="logo" src="img/logo.png" alt="Parchate Sunset">
+  <div class="wrap">
+    <p class="pres trk">Parchate Sunset presents</p>
+    <h1 class="title"><span class="w">White</span><span class="p">Party</span></h1>
+    <p class="sub trk">Sunset edition · On a yacht · Dubai</p>
+    <div class="facts">
+      <span><b>Sun</b> 20.December</span>
+      <span><b>4:30</b> – 8:00 PM</span>
+      <span>Dubai Harbour · Yacht Club</span>
+      <span>Dress code <b>all white</b></span>
+    </div>
+    <a class="btn" href="#tickets">Get tickets</a>
+  </div>
+</header>
+
+<main>
+<section id="tickets">
+  <div class="wrap">
+    <h2>Choose your <em>ticket</em></h2>
+    <p class="lead">Only 150 spots on the yacht. Pick your ticket and pay right here, secure checkout by Whop.</p>
+    <div class="steps" id="steps"><span class="on" id="s1"><i>1</i>Choose ticket</span><span id="s2"><i>2</i>Pay securely</span><span id="s3"><i>3</i>Get your confirmation</span></div>
+    <div class="tickets" id="list"></div>
+
+    <div class="pay" id="pay" hidden>
+      <aside class="order" aria-live="polite">
+        <h3>Your ticket</h3>
+        <p class="when">White Party · Sun 20.December · 4:30 PM · Dubai Harbour</p>
+        <div class="line"><span id="oname"></span><b id="oprice"></b></div>
+        <div class="total"><span>Total</span><b id="ototal"></b></div>
+        <button class="change" id="change" type="button">Change ticket</button>
+        <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment · cards, Apple Pay &amp; Google Pay</div>
+        <p class="fine">One ticket per payment. Buying for friends? Complete one payment per person. Tickets are personal and non-refundable. Bring your ID. 21+ only.</p>
+      </aside>
+      <div class="checkout" id="checkout"></div>
+    </div>
+  </div>
+</section>
+
+<section class="lineup" id="lineup">
+  <div class="wrap">
+    <h2>The <em>lineup</em></h2>
+    <p class="lead">Reggaeton, house, Latin, dancehall and afro house while the sun goes down over Dubai.</p>
+    <div class="nav"><button id="prev" aria-label="Previous artist">←</button><button id="next" aria-label="Next artist">→</button></div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section class="info">
+  <img src="img/sky.jpg" alt="">
+  <div class="wrap">
+    <h2>Good to <em>know</em></h2>
+    <p class="lead">Everything you need before you board.</p>
+    <div class="grid">
+      <div class="card"><small class="trk">When</small><p>Sunday, 20.December<span>4:30 PM – 8:00 PM · arrive 15 min early</span></p></div>
+      <div class="card"><small class="trk">Where</small><p>Dubai Harbour<span>Yacht Club</span></p></div>
+      <div class="card"><small class="trk">Dress code</small><p>All white<span>Head to toe</span></p></div>
+      <div class="card"><small class="trk">Music</small><p>Latin · House · Afro<span>ECHE + 3 DJs live</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details><summary>How do I get my ticket after paying?</summary><p>You'll receive the payment confirmation by email right away. Our team will also contact you on WhatsApp before the event with boarding details.</p></details>
+    <details><summary>Can I buy for my friends?</summary><p>Yes. Each payment is one ticket, so complete one checkout per person, or message us on WhatsApp for groups.</p></details>
+    <details><summary>Which payment methods are accepted?</summary><p>Debit and credit cards, Apple Pay and Google Pay, processed securely by Whop.</p></details>
+    <details><summary>What should I bring?</summary><p>Your ID (21+), your payment confirmation and an all-white outfit.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.png" alt="Parchate Sunset">
+  <p>Questions? WhatsApp <a href="https://wa.me/971503962119">+971 50 396 2119</a> · <a href="https://www.instagram.com/parchate.dxb">@parchate.dxb</a></p>
+</footer>
+
+<div class="bar" id="bar"><div><small id="barn"></small><b id="barp"></b></div><a class="btn" href="#checkout">Pay now</a></div>
+
+<div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneT">
+  <div>
+    <h3 id="doneT">See you<em>on board</em></h3>
+    <p>Your payment is confirmed. Check your email for the receipt, and we'll message you on WhatsApp with the boarding details. Remember: all white!</p>
+    <a class="btn" href="https://wa.me/971503962119?text=Hi%20Parchate!%20I%20just%20bought%20my%20White%20Party%20ticket%20%F0%9F%A4%8D">Message us on WhatsApp</a>
+    <button class="close" id="doneX" type="button">Close</button>
+  </div>
+</div>
+
+<script>
+{
+/* =========================================================
+   CONFIG — paste your Whop plan IDs here (Whop dashboard →
+   your product → Pricing → each plan → copy "plan_XXXXXXXX").
+   ========================================================= */
+const TICKETS = [
+  {id:"men-open",   plan:"plan_o12Gdqlq7vJnD", who:"Men",   name:"Open bar ticket", price:200, perks:["Unlimited drinks for 1h30","Yacht access 4:30 – 8 PM","ECHE + all DJs"], tag:"Most popular"},
+  {id:"men-2",      plan:"", who:"Men",   name:"2 drinks ticket", price:150, perks:["2 complimentary drinks","Yacht access 4:30 – 8 PM","ECHE + all DJs"]},
+  {id:"women-open", plan:"", who:"Women", name:"Open bar ticket", price:100, perks:["Unlimited drinks for 1h30","Yacht access 4:30 – 8 PM","ECHE + all DJs"]}
+];
+const ARTISTS = [
+  {img:"fl_jeronimo.jpg", name:"Jerónimo Estrada", role:"DJ"},
+  {img:"fl_cruzback.jpg", name:"Cruzback", role:"DJ"},
+  {img:"fl_clovis.jpg",   name:"DJ Clovis", role:"DJ"},
+  {img:"fl_eche.jpg",     name:"Eche", role:"Special guest"}
+];
+const $ = id => document.getElementById(id);
+const fmt = n => "AED " + n;
+let current = null;
+
+$("list").innerHTML = TICKETS.map(t => `
+  <button class="tk" type="button" data-id="${t.id}" aria-pressed="false">
+    ${t.tag ? `<span class="tag">${t.tag}</span>` : ""}
+    <span class="who trk">${t.who}</span>
+    <h3>${t.name}</h3>
+    <ul>${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
+    <span class="price">${t.price}<small>AED</small></span>
+    <span class="pick">Select</span>
+  </button>`).join("");
+
+$("rail").innerHTML = ARTISTS.map(a => `<figure><img src="img/${a.img}" alt="${a.name} flyer" loading="lazy"><figcaption><span class="trk">${a.role}</span>${a.name}</figcaption></figure>`).join("");
+
+function mountCheckout(t){
+  const box = $("checkout");
+  box.innerHTML = "";
+  if (!t.plan){
+    box.innerHTML = `<div class="needid"><div><b>Whop checkout goes here</b>Paste the Whop plan ID for “${t.who} · ${t.name}” in <code>TICKETS</code> at the bottom of this file.</div></div>`;
+    return;
+  }
+  // Whop embedded checkout: the loader watches the page and mounts this div automatically
+  const d = document.createElement("div");
+  d.className = "wc";
+  d.dataset.whopCheckoutPlanId = t.plan;
+  d.dataset.whopCheckoutTheme = "dark";
+  d.dataset.whopCheckoutThemeAccentColor = "orange";
+  d.dataset.whopCheckoutCollectPhoneNumbers = "true";
+  d.dataset.whopCheckoutOnComplete = "parchateOnComplete";
+  d.dataset.whopCheckoutSkipRedirect = "true"; // never leave this page after paying
+  box.appendChild(d);
+}
+
+function select(id){
+  const t = TICKETS.find(x => x.id === id); if (!t) return;
+  current = t;
+  document.querySelectorAll(".tk").forEach(b => {
+    const on = b.dataset.id === id;
+    b.setAttribute("aria-pressed", on);
+    b.querySelector(".pick").textContent = on ? "Selected" : "Select";
+  });
+  $("oname").textContent = `1 × ${t.who} · ${t.name}`;
+  $("oprice").textContent = fmt(t.price);
+  $("ototal").textContent = fmt(t.price);
+  $("barn").textContent = `${t.who} · ${t.name}`;
+  $("barp").textContent = fmt(t.price);
+  $("bar").classList.add("show");
+  $("pay").hidden = false;
+  $("s1").classList.add("on"); $("s2").classList.add("on");
+  mountCheckout(t);
+  $("pay").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+}
+
+$("list").addEventListener("click", e => { const b = e.target.closest(".tk"); if (b) select(b.dataset.id); });
+$("change").addEventListener("click", () => $("tickets").scrollIntoView({behavior:"smooth"}));
+
+// Called by Whop when the payment is completed
+window.parchateOnComplete = function(){
+  $("s3").classList.add("on");
+  $("done").classList.add("open");
+  $("bar").classList.remove("show");
+  try { window.fbq && fbq("track", "Purchase", {value: current ? current.price : 0, currency: "AED"}); } catch(_) {}
+};
+$("doneX").addEventListener("click", () => $("done").classList.remove("open"));
+addEventListener("keydown", e => { if (e.key === "Escape") $("done").classList.remove("open"); });
+
+const rail = $("rail"), by = d => rail.scrollBy({left: d * rail.firstElementChild.offsetWidth, behavior:"smooth"});
+$("prev").addEventListener("click", () => by(-1)); $("next").addEventListener("click", () => by(1));
+rail.tabIndex = 0; rail.addEventListener("keydown", e => { if (e.key === "ArrowRight") by(1); if (e.key === "ArrowLeft") by(-1); });
+
+// Preselect from link: yoursite.com/#men-open, #men-2, #women-open (useful for ads)
+const h = location.hash.slice(1); if (TICKETS.some(t => t.id === h)) select(h);
+}
+</script>
+<!-- Whop embedded checkout loader (official) -->
+<script async defer src="https://js.whop.com/static/checkout/loader.js"></script>
+</body>
+</html>
