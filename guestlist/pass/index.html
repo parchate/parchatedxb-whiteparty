@@ -47,13 +47,13 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
   </form>
 
   <div id="out" aria-live="polite">
-    <canvas id="c" width="1080" height="1350" hidden></canvas>
+    <canvas id="c" width="1080" height="1650" hidden></canvas>
     <img id="pass" alt="">
     <div class="actions">
       <a class="btn" id="dl" download="parchate-guest-pass.png" href="#">Save my pass</a>
       <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Send it to Parchate on WhatsApp</a>
     </div>
-    <div class="note"><b>At the boat:</b> show this pass and your ID at the Yacht Club before boarding. The name must match the one you used to sign up. Boarding from 4:30 PM, dress code all white.</div>
+    <div class="note"><b>At the boat:</b> show the QR on this pass and your ID at the Yacht Club before boarding. The name must match the one you used to sign up. Boarding from 4:30 PM, dress code all white.</div>
     <button class="edit" id="edit" type="button">Wrong name? Edit it</button>
   </div>
 
@@ -61,6 +61,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
 </div>
 
 <script>if (window.top !== window.self) { try { window.top.location.href = location.href; } catch(_) {} }</script>
+<script src="../qrcode.js"></script>
 <script src="../code.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -82,7 +83,7 @@ function fit(ctx, text, font, size, max){ let s = size; do { ctx.font = font.rep
 
 async function draw(name){
   await ready;
-  const c = $("c"), ctx = c.getContext("2d"), W = 1080, H = 1350;
+  const c = $("c"), ctx = c.getContext("2d"), W = 1080, H = 1650;
   ctx.fillStyle = "#0d0d0d"; ctx.fillRect(0, 0, W, H);
   if (bg.naturalWidth){ const r = Math.max(W / bg.naturalWidth, H / bg.naturalHeight); const w = bg.naturalWidth * r, h = bg.naturalHeight * r; ctx.globalAlpha = .55; ctx.drawImage(bg, (W - w) / 2, (H - h) / 2, w, h); ctx.globalAlpha = 1; }
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(13,13,13,.75)"); g.addColorStop(.45, "rgba(13,13,13,.55)"); g.addColorStop(1, "rgba(13,13,13,.95)");
@@ -100,15 +101,22 @@ async function draw(name){
   ctx.fillStyle = "#0d0d0d"; ctx.font = "700 26px Montserrat"; spaced(ctx, "FREE GUEST LIST", W / 2, 748, 8);
   // name
   ctx.fillStyle = "#fff"; fit(ctx, name, '400 {s}px Lexend', 84, W - 160); ctx.fillText(name, W / 2, 860);
-  // code box
-  ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(W / 2 - 300, 900, 600, 150, 26); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#d6d0c6"; ctx.font = "600 22px Montserrat"; spaced(ctx, "YOUR CODE", W / 2, 945, 8);
-  ctx.fillStyle = "#FFB800"; ctx.font = "700 62px Montserrat"; spaced(ctx, guestCode(name), W / 2, 1020, 6);
+  // QR (opens the door check page with this name and code)
+  const code = guestCode(name);
+  const url = "https://parchate.github.io/parchatedxb-whiteparty/guestlist/door/?n=" + encodeURIComponent(name) + "&c=" + code;
+  const qr = qrcode(0, "M"); qr.addData(url); qr.make();
+  const n = qr.getModuleCount(), box = 380, pad = 26, cell = Math.floor((box - pad * 2) / n), qs = cell * n;
+  const bx = W / 2 - box / 2, by = 895;
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.roundRect(bx, by, box, box, 28); ctx.fill();
+  const ox = W / 2 - qs / 2, oy = by + (box - qs) / 2;
+  ctx.fillStyle = "#0d0d0d";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) ctx.fillRect(ox + k * cell, oy + r * cell, cell, cell);
+  ctx.fillStyle = "#d6d0c6"; ctx.font = "600 22px Montserrat"; spaced(ctx, "YOUR CODE", W / 2, by + box + 50, 8);
+  ctx.fillStyle = "#FFB800"; ctx.font = "700 56px Montserrat"; spaced(ctx, code, W / 2, by + box + 115, 6);
   // details
-  ctx.fillStyle = "#fff"; ctx.font = "500 32px Montserrat"; ctx.fillText("Sunday 20 December · 4:30 – 8:00 PM", W / 2, 1125);
-  ctx.fillText("Dubai Harbour · Yacht Club", W / 2, 1172);
-  ctx.fillStyle = "#d6d0c6"; ctx.font = "500 24px Montserrat"; ctx.fillText("Show this pass + your ID before boarding · All white · 21+", W / 2, 1250);
+  ctx.fillStyle = "#fff"; ctx.font = "500 32px Montserrat"; ctx.fillText("Sunday 20 December · 4:30 – 8:00 PM", W / 2, 1450);
+  ctx.fillText("Dubai Harbour · Yacht Club", W / 2, 1497);
+  ctx.fillStyle = "#d6d0c6"; ctx.font = "500 24px Montserrat"; ctx.fillText("Show this QR + your ID before boarding · All white · 21+", W / 2, 1565);
   return c.toDataURL("image/png");
 }
 

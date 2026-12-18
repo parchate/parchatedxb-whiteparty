@@ -28,7 +28,7 @@ button{min-height:58px;border:0;border-radius:999px;background:linear-gradient(9
 <body>
 <div class="wrap">
   <h1>Guest list · door check</h1>
-  <p>Type the guest's name (as on their ID) and the code on their pass.</p>
+  <p>Scan the QR on the guest's pass with your phone camera, or type their name (as on their ID) and code.</p>
   <form id="f">
     <label for="n">Name</label><input id="n" required autocomplete="off">
     <label for="c">Code</label><input id="c" required autocomplete="off" placeholder="WP-XXX-XXX">
@@ -39,14 +39,21 @@ button{min-height:58px;border:0;border-radius:999px;background:linear-gradient(9
 <script src="../code.js"></script>
 <script>
 const clean = s => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
-document.getElementById("f").addEventListener("submit", e => {
-  e.preventDefault();
+function check(){
   const n = document.getElementById("n").value, c = document.getElementById("c").value, r = document.getElementById("r");
   const ok = clean(guestCode(n)) === clean(c);
   r.className = ok ? "ok" : "no";
-  r.innerHTML = ok ? `✅ Valid code<small>Also check the name on the Whop guest list.</small>`
-                   : `❌ Code doesn't match this name<small>Check spelling of the name, or look them up in the Whop guest list.</small>`;
-});
+  r.textContent = "";
+  const big = document.createElement("div"), sm = document.createElement("small");
+  big.textContent = ok ? `✅ Valid · ${n.trim()}` : "❌ Code doesn't match this name";
+  sm.textContent = ok ? "Check their ID and the name on the Whop guest list." : "Check the spelling of the name, or look them up in the Whop guest list.";
+  r.append(big, sm);
+  r.scrollIntoView({block:"center"});
+}
+document.getElementById("f").addEventListener("submit", e => { e.preventDefault(); check(); });
+// Opened from a pass QR: fill in and check right away
+const q = new URLSearchParams(location.search);
+if (q.get("n") && q.get("c")){ document.getElementById("n").value = q.get("n"); document.getElementById("c").value = q.get("c"); check(); }
 </script>
 </body>
 </html>
