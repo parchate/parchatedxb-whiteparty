@@ -60,6 +60,7 @@ h2 em{font:400 1.12em "Great Vibes",cursive}
 .gform .btn[disabled]{opacity:.6;cursor:wait}
 [hidden]{display:none!important}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.gnote{display:block;text-align:center;color:var(--mute);font-size:13px}
 .gmsg{margin:4px 0 0;min-height:1.4em;color:#ffd27a;font-size:14px;text-align:center}
 .left{margin:-6px 0 16px;color:var(--y2);font-weight:600}
 footer{padding:30px 0 40px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
@@ -90,7 +91,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
   <section>
     <h2>How it <em>works</em></h2>
     <ol class="steps">
-      <li><i>1</i><div><b>Sign up for free</b><p>Fill in the form below with your full name (as on your ID), email and WhatsApp. It costs AED 0.</p></div></li>
+      <li><i>1</i><div><b>Sign up for free</b><p>Fill in the form below with your full name (as on your ID), email and WhatsApp, then send the WhatsApp message to confirm your spot. It costs AED 0.</p></div></li>
       <li><i>2</i><div><b>Get your personal pass</b><p>Right after signing up you get a pass with your name and your own entry code. Save it or send it to us on WhatsApp. Lost it? <a href="pass/" style="color:var(--y2)">Get it again here</a>.</p></div></li>
       <li><i>3</i><div><b>Show it at the boat</b><p>Show your code and your ID at the Yacht Club before boarding.</p></div></li>
     </ol>
@@ -108,7 +109,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
   <section id="signup">
     <h2>Join the <em>list</em></h2>
     <p class="left" id="left" hidden></p>
-    <form class="gform" id="gform" novalidate hidden>
+    <form class="gform" id="gform" novalidate>
       <label for="gn">Full name (as on your ID)</label>
       <input id="gn" name="name" autocomplete="name" required minlength="3" maxlength="60" placeholder="Your full name">
       <label for="ge">Email</label>
@@ -117,12 +118,10 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
       <input id="gp" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+971 ...">
       <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <button class="btn" type="submit" id="gsend">Get my free pass</button>
+      <small class="gnote">We will open WhatsApp so you can confirm your spot with us.</small>
       <p class="gmsg" id="gmsg" role="status" aria-live="polite"></p>
     </form>
-    <div class="signup" id="whopbox">
-      <iframe src="https://whop.com/checkout/plan_BQuCb86YwKgxh/" title="Free guest list sign-up" loading="lazy" allow="payment"></iframe>
-    </div>
-    <p class="fallback" id="whoplink">Form not loading? <a href="https://whop.com/checkout/plan_BQuCb86YwKgxh/" rel="noopener">Open it here</a> · List full? <a href="../">Get your ticket</a></p>
+    <p class="fallback">List full? <a href="../">Get your ticket here</a></p>
   </section>
 </main>
 
@@ -135,38 +134,47 @@ document.querySelectorAll('a[href*="whop.com/checkout"]').forEach(a => a.addEven
   try { window.fbq && fbq("track", "CompleteRegistration", {value: 0, currency: "AED"}); } catch(_) {}
 }));
 </script>
+<script src="code.js"></script>
 <script>
-// Google Sheets web app URL (Deploy > Web app). Empty = keep the Whop form.
+// Optional: Google Sheets web app URL. Empty = each sign-up is sent to Parchate's WhatsApp.
 const SCRIPT_URL = "";
+const WA = "971503962119";
+const $ = id => document.getElementById(id);
 if (SCRIPT_URL){
-  const $ = id => document.getElementById(id);
-  $("whopbox").hidden = true; $("whoplink").hidden = true; $("gform").hidden = false;
   fetch(SCRIPT_URL).then(r => r.json()).then(d => {
     if (!d.ok) return;
     if (d.left <= 0){ $("gform").hidden = true; $("left").hidden = false; $("left").innerHTML = 'The free list is full. <a href="../" style="color:#fff">Get your ticket here</a>.'; }
     else if (d.left <= 20){ $("left").hidden = false; $("left").textContent = `Only ${d.left} free spots left`; }
   }).catch(() => {});
-  $("gform").addEventListener("submit", async e => {
-    e.preventDefault();
-    const f = e.target, msg = $("gmsg");
-    const name = f.name.value.trim(), email = f.email.value.trim();
-    if (name.length < 3){ msg.textContent = "Please write your full name."; f.name.focus(); return; }
-    if (!f.email.checkValidity() || !email){ msg.textContent = "Please write a valid email."; f.email.focus(); return; }
+}
+$("gform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, msg = $("gmsg");
+  const name = f.name.value.replace(/\s+/g, " ").trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
+  if (name.length < 3){ msg.textContent = "Please write your full name."; f.name.focus(); return; }
+  if (!f.email.checkValidity() || !email){ msg.textContent = "Please write a valid email."; f.email.focus(); return; }
+  if (phone.replace(/\D/g, "").length < 7){ msg.textContent = "Please write your WhatsApp number."; f.phone.focus(); return; }
+  if (f.website.value) return;
+  const nice = name.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+  try { window.fbq && fbq("track", "CompleteRegistration", {value: 0, currency: "AED"}); } catch(_) {}
+  if (SCRIPT_URL){
     $("gsend").disabled = true; msg.textContent = "Saving your spot…";
     try {
       const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ name, email, phone: f.phone.value.trim(), website: f.website.value }) });
+        body: JSON.stringify({ name, email, phone, website: "" }) });
       const d = await r.json();
-      if (d.ok){
-        try { window.fbq && fbq("track", "CompleteRegistration", {value: 0, currency: "AED"}); } catch(_) {}
-        location.href = "pass/?name=" + encodeURIComponent(d.name);
-        return;
-      }
-      msg.textContent = d.error === "full" ? "Sorry, the free list is full." : "Please check your name and email and try again.";
+      if (d.ok){ location.href = "pass/?name=" + encodeURIComponent(d.name); return; }
+      msg.textContent = d.error === "full" ? "Sorry, the free list is full." : "Please check your details and try again.";
     } catch (_) { msg.textContent = "Connection problem. Please try again."; }
     $("gsend").disabled = false;
-  });
-}
+    return;
+  }
+  // No sheet yet: confirm the spot by WhatsApp, then show the pass
+  const text = `Hi Parchate! 🤍 I want to join the FREE guest list for the White Party.\nName: ${nice}\nEmail: ${email}\nWhatsApp: ${phone}\nCode: ${guestCode(nice)}`;
+  window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(text), "_blank");
+  location.href = "pass/?name=" + encodeURIComponent(nice);
+});
 </script>
+
 </body>
 </html>
