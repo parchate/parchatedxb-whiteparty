@@ -82,8 +82,12 @@ h2 em{font:400 1.12em "Great Vibes",cursive}
 .order .fine{font-size:13px;color:#6b645a;margin:12px 0 0}
 .order .secure{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:#3f3a33;font-weight:600}
 .order .secure svg{width:18px;height:18px}
-.checkout{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:10px;min-height:560px}
-.checkout .wc{min-height:540px}
+.checkout{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px 24px;display:grid;place-items:center;text-align:center}
+.checkout .go{width:100%;max-width:420px}
+.checkout .go h3{margin:0 0 6px;font:400 26px Lexend}
+.checkout .go p{color:var(--mute);margin:0 0 22px}
+.checkout .go .btn{width:100%;justify-content:center}
+.checkout .go .pm{margin-top:14px;font-size:13px;color:var(--mute)}
 .needid{display:grid;place-items:center;text-align:center;min-height:540px;padding:30px;color:var(--mute);border:2px dashed #4a443c;border-radius:18px}
 .needid b{color:#fff;display:block;font:400 22px Lexend;margin-bottom:8px}
 .needid code{background:#0d0d0d;padding:2px 8px;border-radius:6px;color:var(--y2)}
@@ -157,7 +161,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
 <section id="tickets">
   <div class="wrap">
     <h2>Choose your <em>ticket</em></h2>
-    <p class="lead">Only 150 spots on the yacht. Pick your ticket and pay right here, secure checkout by Whop.</p>
+    <p class="lead">Only 150 spots on the yacht. Pick your ticket and pay in seconds with Whop's secure checkout.</p>
     <div class="steps" id="steps"><span class="on" id="s1"><i>1</i>Choose ticket</span><span id="s2"><i>2</i>Pay securely</span><span id="s3"><i>3</i>Get your confirmation</span></div>
     <div class="tickets" id="list"></div>
 
@@ -215,7 +219,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
   <p>Questions? WhatsApp <a href="https://wa.me/971503962119">+971 50 396 2119</a> · <a href="https://www.instagram.com/parchate.dxb">@parchate.dxb</a></p>
 </footer>
 
-<div class="bar" id="bar"><div><small id="barn"></small><b id="barp"></b></div><a class="btn" href="#checkout">Pay now</a></div>
+<div class="bar" id="bar"><div><small id="barn"></small><b id="barp"></b></div><a class="btn" id="barpay" href="#checkout">Pay now</a></div>
 
 <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneT">
   <div>
@@ -266,16 +270,15 @@ function mountCheckout(t){
     box.innerHTML = `<div class="needid"><div><b>Whop checkout goes here</b>Paste the Whop plan ID for “${t.who} · ${t.name}” in <code>TICKETS</code> at the bottom of this file.</div></div>`;
     return;
   }
-  // Whop embedded checkout: the loader watches the page and mounts this div automatically
-  const d = document.createElement("div");
-  d.className = "wc";
-  d.dataset.whopCheckoutPlanId = t.plan;
-  d.dataset.whopCheckoutTheme = "dark";
-  d.dataset.whopCheckoutThemeAccentColor = "orange";
-  d.dataset.whopCheckoutCollectPhoneNumbers = "true";
-  d.dataset.whopCheckoutOnComplete = "parchateOnComplete";
-  d.dataset.whopCheckoutSkipRedirect = "true"; // never leave this page after paying
-  box.appendChild(d);
+  // Whop hosted checkout: the buyer pays on Whop's secure page for this exact plan
+  const url = `https://whop.com/checkout/${t.plan}/`;
+  box.innerHTML = `<div class="go">
+    <h3>${t.who} · ${t.name}</h3>
+    <p>You'll finish your payment on Whop's secure checkout.</p>
+    <a class="btn" href="${url}" rel="noopener">Pay ${fmt(t.price)}</a>
+    <div class="pm">Cards · Apple Pay · Google Pay</div>
+  </div>`;
+  $("barpay").href = url;
 }
 
 function select(id){
@@ -319,7 +322,5 @@ rail.tabIndex = 0; rail.addEventListener("keydown", e => { if (e.key === "ArrowR
 const h = location.hash.slice(1); if (TICKETS.some(t => t.id === h)) select(h);
 }
 </script>
-<!-- Whop embedded checkout loader (official) -->
-<script async defer src="https://js.whop.com/static/checkout/loader.js"></script>
 </body>
 </html>
