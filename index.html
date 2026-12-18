@@ -82,12 +82,10 @@ h2 em{font:400 1.12em "Great Vibes",cursive}
 .order .fine{font-size:13px;color:#6b645a;margin:12px 0 0}
 .order .secure{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:#3f3a33;font-weight:600}
 .order .secure svg{width:18px;height:18px}
-.checkout{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px 24px;display:grid;place-items:center;text-align:center}
-.checkout .go{width:100%;max-width:420px}
-.checkout .go h3{margin:0 0 6px;font:400 26px Lexend}
-.checkout .go p{color:var(--mute);margin:0 0 22px}
-.checkout .go .btn{width:100%;justify-content:center}
-.checkout .go .pm{margin-top:14px;font-size:13px;color:var(--mute)}
+.checkout{background:#fff;border:1px solid var(--line);border-radius:24px;padding:0;overflow:hidden}
+.checkout .wc{display:block;width:100%;height:1020px;border:0;background:#fff}
+.alt-pay{margin:0;padding:14px 10px;background:var(--panel);text-align:center;font-size:14px;color:var(--mute)}
+.alt-pay a{color:var(--y2);font-weight:600}
 .needid{display:grid;place-items:center;text-align:center;min-height:540px;padding:30px;color:var(--mute);border:2px dashed #4a443c;border-radius:18px}
 .needid b{color:#fff;display:block;font:400 22px Lexend;margin-bottom:8px}
 .needid code{background:#0d0d0d;padding:2px 8px;border-radius:6px;color:var(--y2)}
@@ -161,7 +159,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
 <section id="tickets">
   <div class="wrap">
     <h2>Choose your <em>ticket</em></h2>
-    <p class="lead">Only 140 spots on the yacht. Pick your ticket and pay in seconds with Whop's secure checkout.</p>
+    <p class="lead">Only 140 spots on the yacht. Pick your ticket and pay right here, secure checkout by Whop.</p>
     <div class="steps" id="steps"><span class="on" id="s1"><i>1</i>Choose ticket</span><span id="s2"><i>2</i>Pay securely</span><span id="s3"><i>3</i>Get your confirmation</span></div>
     <div class="tickets" id="list"></div>
 
@@ -219,7 +217,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
   <p>Questions? WhatsApp <a href="https://wa.me/971503962119">+971 50 396 2119</a> · <a href="https://www.instagram.com/parchate.dxb">@parchate.dxb</a></p>
 </footer>
 
-<div class="bar" id="bar"><div><small id="barn"></small><b id="barp"></b></div><a class="btn" id="barpay" href="#checkout">Pay now</a></div>
+<div class="bar" id="bar"><div><small id="barn"></small><b id="barp"></b></div><a class="btn" href="#checkout">Pay now</a></div>
 
 <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneT">
   <div>
@@ -258,7 +256,7 @@ $("list").innerHTML = TICKETS.map(t => `
     <h3>${t.name}</h3>
     <ul>${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
     <span class="price">${t.price}<small>AED</small></span>
-    <span class="pick">Buy now</span>
+    <span class="pick">Select</span>
   </button>`).join("");
 
 $("rail").innerHTML = ARTISTS.map(a => `<figure><img src="img/${a.img}" alt="${a.name} flyer" loading="lazy"><figcaption><span class="trk">${a.role}</span>${a.name}</figcaption></figure>`).join("");
@@ -270,22 +268,37 @@ function mountCheckout(t){
     box.innerHTML = `<div class="needid"><div><b>Whop checkout goes here</b>Paste the Whop plan ID for “${t.who} · ${t.name}” in <code>TICKETS</code> at the bottom of this file.</div></div>`;
     return;
   }
-  // Whop hosted checkout: the buyer pays on Whop's secure page for this exact plan
-  const url = `https://whop.com/checkout/${t.plan}/`;
-  box.innerHTML = `<div class="go">
-    <h3>${t.who} · ${t.name}</h3>
-    <p>You'll finish your payment on Whop's secure checkout.</p>
-    <a class="btn" href="${url}" rel="noopener">Pay ${fmt(t.price)}</a>
-    <div class="pm">Cards · Apple Pay · Google Pay</div>
-  </div>`;
-  $("barpay").href = url;
+  // Whop secure checkout shown inside this page
+  const fr = document.createElement("iframe");
+  fr.className = "wc";
+  fr.src = `https://whop.com/checkout/${t.plan}/`;
+  fr.title = `Pay ${t.who} · ${t.name}`;
+  fr.allow = "payment *; publickey-credentials-get *; clipboard-write";
+  box.appendChild(fr);
+  const alt = document.createElement("p");
+  alt.className = "alt-pay";
+  alt.innerHTML = `Problems paying? <a href="https://whop.com/checkout/${t.plan}/" rel="noopener">Open the secure checkout</a>`;
+  box.appendChild(alt);
 }
 
 function select(id){
-  const t = TICKETS.find(x => x.id === id); if (!t || !t.plan) return;
-  // Straight to Whop's full-page secure checkout for this ticket
-  try { window.fbq && fbq("track", "InitiateCheckout", {value: t.price, currency: "AED"}); } catch(_) {}
-  location.href = `https://whop.com/checkout/${t.plan}/`;
+  const t = TICKETS.find(x => x.id === id); if (!t) return;
+  current = t;
+  document.querySelectorAll(".tk").forEach(b => {
+    const on = b.dataset.id === id;
+    b.setAttribute("aria-pressed", on);
+    b.querySelector(".pick").textContent = on ? "Selected" : "Select";
+  });
+  $("oname").textContent = `1 × ${t.who} · ${t.name}`;
+  $("oprice").textContent = fmt(t.price);
+  $("ototal").textContent = fmt(t.price);
+  $("barn").textContent = `${t.who} · ${t.name}`;
+  $("barp").textContent = fmt(t.price);
+  $("bar").classList.add("show");
+  $("pay").hidden = false;
+  $("s1").classList.add("on"); $("s2").classList.add("on");
+  mountCheckout(t);
+  $("pay").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
 }
 
 $("list").addEventListener("click", e => { const b = e.target.closest(".tk"); if (b) select(b.dataset.id); });
@@ -307,6 +320,12 @@ rail.tabIndex = 0; rail.addEventListener("keydown", e => { if (e.key === "ArrowR
 
 // Preselect from link: yoursite.com/#men-open, #men-2, #women-open (useful for ads)
 const h = location.hash.slice(1); if (TICKETS.some(t => t.id === h)) select(h);
+}
+</script>
+<script>
+if (/[?&]paid=1/.test(location.search)){
+  if (window.top !== window.self){ try { window.top.location.href = location.href; } catch(_) {} }
+  else { try { window.parchateOnComplete && window.parchateOnComplete(); } catch(_) {} }
 }
 </script>
 </body>
