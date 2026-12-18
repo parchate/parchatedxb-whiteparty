@@ -258,7 +258,7 @@ $("list").innerHTML = TICKETS.map(t => `
     <h3>${t.name}</h3>
     <ul>${t.perks.map(p => `<li>${p}</li>`).join("")}</ul>
     <span class="price">${t.price}<small>AED</small></span>
-    <span class="pick">Select</span>
+    <span class="pick">Buy now</span>
   </button>`).join("");
 
 $("rail").innerHTML = ARTISTS.map(a => `<figure><img src="img/${a.img}" alt="${a.name} flyer" loading="lazy"><figcaption><span class="trk">${a.role}</span>${a.name}</figcaption></figure>`).join("");
@@ -282,23 +282,10 @@ function mountCheckout(t){
 }
 
 function select(id){
-  const t = TICKETS.find(x => x.id === id); if (!t) return;
-  current = t;
-  document.querySelectorAll(".tk").forEach(b => {
-    const on = b.dataset.id === id;
-    b.setAttribute("aria-pressed", on);
-    b.querySelector(".pick").textContent = on ? "Selected" : "Select";
-  });
-  $("oname").textContent = `1 × ${t.who} · ${t.name}`;
-  $("oprice").textContent = fmt(t.price);
-  $("ototal").textContent = fmt(t.price);
-  $("barn").textContent = `${t.who} · ${t.name}`;
-  $("barp").textContent = fmt(t.price);
-  $("bar").classList.add("show");
-  $("pay").hidden = false;
-  $("s1").classList.add("on"); $("s2").classList.add("on");
-  mountCheckout(t);
-  $("pay").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  const t = TICKETS.find(x => x.id === id); if (!t || !t.plan) return;
+  // Straight to Whop's full-page secure checkout for this ticket
+  try { window.fbq && fbq("track", "InitiateCheckout", {value: t.price, currency: "AED"}); } catch(_) {}
+  location.href = `https://whop.com/checkout/${t.plan}/`;
 }
 
 $("list").addEventListener("click", e => { const b = e.target.closest(".tk"); if (b) select(b.dataset.id); });
