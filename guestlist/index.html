@@ -52,6 +52,15 @@ h2 em{font:400 1.12em "Great Vibes",cursive}
 .signup iframe{display:block;width:100%;height:760px;border:0;background:#fff}
 .fallback{margin-top:14px;text-align:center;font-size:14px;color:var(--mute)}
 .fallback a{color:var(--y2);font-weight:600}
+.gform{display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.gform label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mute);margin-top:4px}
+.gform input{width:100%;min-height:54px;border-radius:14px;border:1px solid #4a443c;background:#0d0d0d;color:#fff;font:500 17px Montserrat;padding:0 16px}
+.gform input:focus{outline:3px solid var(--y1);outline-offset:2px}
+.gform .btn{margin-top:10px}
+.gform .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.gmsg{margin:4px 0 0;min-height:1.4em;color:#ffd27a;font-size:14px;text-align:center}
+.left{margin:-6px 0 16px;color:var(--y2);font-weight:600}
 footer{padding:30px 0 40px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer a{color:var(--y2);font-weight:600;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:url(../img/party1.jpg) center/cover}}
@@ -97,10 +106,22 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
 
   <section id="signup">
     <h2>Join the <em>list</em></h2>
-    <div class="signup">
+    <p class="left" id="left" hidden></p>
+    <form class="gform" id="gform" novalidate hidden>
+      <label for="gn">Full name (as on your ID)</label>
+      <input id="gn" name="name" autocomplete="name" required minlength="3" maxlength="60" placeholder="Your full name">
+      <label for="ge">Email</label>
+      <input id="ge" name="email" type="email" autocomplete="email" required maxlength="100" placeholder="you@email.com">
+      <label for="gp">WhatsApp</label>
+      <input id="gp" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+971 ...">
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <button class="btn" type="submit" id="gsend">Get my free pass</button>
+      <p class="gmsg" id="gmsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="signup" id="whopbox">
       <iframe src="https://whop.com/checkout/plan_BQuCb86YwKgxh/" title="Free guest list sign-up" loading="lazy" allow="payment"></iframe>
     </div>
-    <p class="fallback">Form not loading? <a href="https://whop.com/checkout/plan_BQuCb86YwKgxh/" rel="noopener">Open it here</a> · List full? <a href="../">Get your ticket</a></p>
+    <p class="fallback" id="whoplink">Form not loading? <a href="https://whop.com/checkout/plan_BQuCb86YwKgxh/" rel="noopener">Open it here</a> · List full? <a href="../">Get your ticket</a></p>
   </section>
 </main>
 
@@ -112,6 +133,39 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
 document.querySelectorAll('a[href*="whop.com/checkout"]').forEach(a => a.addEventListener("click", () => {
   try { window.fbq && fbq("track", "CompleteRegistration", {value: 0, currency: "AED"}); } catch(_) {}
 }));
+</script>
+<script>
+// Google Sheets web app URL (Deploy > Web app). Empty = keep the Whop form.
+const SCRIPT_URL = "";
+if (SCRIPT_URL){
+  const $ = id => document.getElementById(id);
+  $("whopbox").hidden = true; $("whoplink").hidden = true; $("gform").hidden = false;
+  fetch(SCRIPT_URL).then(r => r.json()).then(d => {
+    if (!d.ok) return;
+    if (d.left <= 0){ $("gform").hidden = true; $("left").hidden = false; $("left").innerHTML = 'The free list is full. <a href="../" style="color:#fff">Get your ticket here</a>.'; }
+    else if (d.left <= 20){ $("left").hidden = false; $("left").textContent = `Only ${d.left} free spots left`; }
+  }).catch(() => {});
+  $("gform").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, msg = $("gmsg");
+    const name = f.name.value.trim(), email = f.email.value.trim();
+    if (name.length < 3){ msg.textContent = "Please write your full name."; f.name.focus(); return; }
+    if (!f.email.checkValidity() || !email){ msg.textContent = "Please write a valid email."; f.email.focus(); return; }
+    $("gsend").disabled = true; msg.textContent = "Saving your spot…";
+    try {
+      const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name, email, phone: f.phone.value.trim(), website: f.website.value }) });
+      const d = await r.json();
+      if (d.ok){
+        try { window.fbq && fbq("track", "CompleteRegistration", {value: 0, currency: "AED"}); } catch(_) {}
+        location.href = "pass/?name=" + encodeURIComponent(d.name);
+        return;
+      }
+      msg.textContent = d.error === "full" ? "Sorry, the free list is full." : "Please check your name and email and try again.";
+    } catch (_) { msg.textContent = "Connection problem. Please try again."; }
+    $("gsend").disabled = false;
+  });
+}
 </script>
 </body>
 </html>
