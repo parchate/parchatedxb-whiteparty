@@ -48,6 +48,10 @@ h2 em{font:400 1.12em "Great Vibes",cursive}
 .cta small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
 .alt{margin-top:22px;text-align:center;font-size:14px;color:var(--mute)}
 .alt a{color:var(--y2);font-weight:600}
+.signup{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.signup iframe{display:block;width:100%;height:760px;border:0;background:#fff}
+.fallback{margin-top:14px;text-align:center;font-size:14px;color:var(--mute)}
+.fallback a{color:var(--y2);font-weight:600}
 footer{padding:30px 0 40px;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 footer a{color:var(--y2);font-weight:600;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:url(../img/party1.jpg) center/cover}}
@@ -68,7 +72,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
       <span>Dubai Harbour · Yacht Club</span>
       <span>Dress code <b>all white</b></span>
     </div>
-    <a class="btn" href="https://whop.com/checkout/plan_BQuCb86YwKgxh/" id="join">Join the guest list</a>
+    <a class="btn" href="#signup">Join the guest list</a>
   </div>
 </header>
 
@@ -76,7 +80,7 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
   <section>
     <h2>How it <em>works</em></h2>
     <ol class="steps">
-      <li><i>1</i><div><b>Sign up for free</b><p>Tap the button and enter your full name (as on your ID), email and WhatsApp. It costs AED 0.</p></div></li>
+      <li><i>1</i><div><b>Sign up for free</b><p>Fill in the form below with your full name (as on your ID), email and WhatsApp. It costs AED 0.</p></div></li>
       <li><i>2</i><div><b>Get your personal pass</b><p>Right after signing up you get a pass with your name and your own entry code. Save it or send it to us on WhatsApp. Lost it? <a href="pass/" style="color:var(--y2)">Get it again here</a>.</p></div></li>
       <li><i>3</i><div><b>Show it at the boat</b><p>Show your code and your ID at the Yacht Club before boarding.</p></div></li>
     </ol>
@@ -91,10 +95,12 @@ footer a{color:var(--y2);font-weight:600;text-decoration:none}
     </div>
   </section>
 
-  <section class="cta">
-    <a class="btn" href="https://whop.com/checkout/plan_BQuCb86YwKgxh/">Get my free code</a>
-    <small>Secure sign-up by Whop · no card needed</small>
-    <p class="alt">List full? <a href="../">Get your ticket here</a></p>
+  <section id="signup">
+    <h2>Join the <em>list</em></h2>
+    <div class="signup">
+      <iframe src="https://whop.com/checkout/plan_BQuCb86YwKgxh/" title="Free guest list sign-up" loading="lazy" allow="payment"></iframe>
+    </div>
+    <p class="fallback">Form not loading? <a href="https://whop.com/checkout/plan_BQuCb86YwKgxh/" rel="noopener">Open it here</a> · List full? <a href="../">Get your ticket</a></p>
   </section>
 </main>
 
